@@ -1,0 +1,21 @@
+# Garantir que arquivos .tsx e .ts sejam lidos como JavaScript pelo navegador
+<IfModule mod_mime.c>
+  AddType application/javascript .ts
+  AddType application/javascript .tsx
+</IfModule>
+
+# Forçar o uso de UTF-8
+AddDefaultCharset UTF-8
+
+# Impedir listagem de pastas por segurança
+Options -Indexes
+
+# Direcionar tudo para o index.html se o arquivo não existir (útil para rotas)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

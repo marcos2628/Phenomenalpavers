@@ -1,0 +1,7 @@
+{
+  "name": "Phenomenal Pavers Florida - Static Edition",
+  "description": "Professional high-end construction website optimized for Netlify with integrated Forms and SEO-first architecture.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
